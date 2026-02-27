@@ -1,0 +1,12 @@
+[Unit]
+Description=Run lrc_fetcher periodically to download synced lyrics
+Wants=lrc_fetcher.timer
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/lrc_fetcher
+Environment="LRCSRCH_FOLDER=/path/to/your/music"
+Environment="RUST_LOG=info"
+
+[Install]
+WantedBy=multi-user.target
